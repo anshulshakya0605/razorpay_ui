@@ -28,8 +28,13 @@ const useRazorpay = () => {
 
                 handler: async function (response) {
 
-                    console.log("my response:", response );
-                    
+                    console.log("my response:", response);
+                    console.log("Verify payload:", {
+                        razorpayOrderId: response.razorpay_order_id,
+                        razorpayPaymentId: response.razorpay_payment_id,
+                        razorpaySignature: response.razorpay_signature
+                    });
+
                     const verifyResponse = await verifyPayment({
                         razorpayOrderId: response.razorpay_order_id,
                         razorpayPaymentId: response.razorpay_payment_id,
