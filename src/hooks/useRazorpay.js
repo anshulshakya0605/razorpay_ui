@@ -27,6 +27,17 @@ const useRazorpay = () => {
                 order_id: orderId,
 
                 handler: async function (response) {
+                    try {
+                        const verifyResponse = await verifyPayment({
+                            razorpayOrderId: response.razorpay_order_id,
+                            razorpayPaymentId: response.razorpay_payment_id,
+                            razorpaySignature: response.razorpay_signature
+                        });
+                        toast.success("Payment Successful" || response.data.message);
+                    }
+                    catch (e) {
+                        toast.error("Verification failed");
+                    }
 
                     console.log("my response:", response);
                     console.log("Verify payload:", {
@@ -35,12 +46,7 @@ const useRazorpay = () => {
                         razorpaySignature: response.razorpay_signature
                     });
 
-                    const verifyResponse = await verifyPayment({
-                        razorpayOrderId: response.razorpay_order_id,
-                        razorpayPaymentId: response.razorpay_payment_id,
-                        razorpaySignature: response.razorpay_signature
-                    });
-                    toast.success("Payment Successful" || response.data.message);
+
                     console.log(verifyResponse.data);
 
                 },

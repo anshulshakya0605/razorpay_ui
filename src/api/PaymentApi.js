@@ -12,5 +12,5 @@ export const createOrder = (data) => {
 }
 
 export const verifyPayment = (data) => {
-    return API.post('/payment/verify-payment');
+    return API.post('/payment/verify-payment',data);
 }

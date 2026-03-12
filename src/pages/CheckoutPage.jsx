@@ -4,7 +4,7 @@ import PaymentButton from '../components/PaymentButton';
 
 const CheckoutPage = () => {
 
-  const productPrice = 500;
+  const productPrice = 1;
 
   return (
     <Container maxWidth="sm" sx={{mt:10}}>
